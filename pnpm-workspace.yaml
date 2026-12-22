@@ -1,0 +1,7 @@
+# https://pnpm.io/supply-chain-security
+engineStrict: true
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 525600
+blockExoticSubdeps: true
+strictDepBuilds: true
