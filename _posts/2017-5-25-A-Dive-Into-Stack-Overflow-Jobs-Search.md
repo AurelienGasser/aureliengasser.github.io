@@ -3,37 +3,6 @@ layout: post
 title: A Dive into Stack Overflow Jobs Search
 ---
 
-[Machine Learning](https://medium.com/tag/machine-learning?source=post_page---header_tags--62bc6e628f83------------------------------------------)
-
-[Data Science](https://medium.com/tag/data-science?source=post_page---header_tags--62bc6e628f83------------------------------------------)
-
-A Dive into Stack Overflow Jobs Search
-======================================
-
-[![Aurélien Gasser](https://miro.medium.com/v2/resize:fill:64:64/0*4oe3uePQkOo9L4-u.)](https://medium.com/@aurelien.gasser?source=post_page---byline--62bc6e628f83------------------------------------------)
-
-[Aurélien Gasser](https://medium.com/@aurelien.gasser?source=post_page---byline--62bc6e628f83------------------------------------------)
-
-14 min read
-
-·
-
-May 24, 2017
-
-[nameless link](https://medium.com/m/signin?actionUrl=https%3A%2F%2Fmedium.com%2F_%2Fvote%2Fp%2F62bc6e628f83&operation=register&redirect=https%3A%2F%2Fmedium.com%2F%40aurelien.gasser%2Fa-dive-into-stack-overflow-jobs-search-62bc6e628f83&user=Aur%C3%A9lien+Gasser&userId=54629461cefc&source=---header_actions--62bc6e628f83---------------------clap_footer---------------------)
-
---
-
-7
-
-[nameless link](https://medium.com/m/signin?actionUrl=https%3A%2F%2Fmedium.com%2F_%2Frepost%2Fp%2F62bc6e628f83&operation=register&redirect=https%3A%2F%2Fmedium.com%2F%40aurelien.gasser%2Fa-dive-into-stack-overflow-jobs-search-62bc6e628f83&user=Aur%C3%A9lien+Gasser&userId=54629461cefc&source=---header_actions--62bc6e628f83---------------------repost_header---------------------)
-
-[nameless link](https://medium.com/m/signin?actionUrl=https%3A%2F%2Fmedium.com%2F_%2Fbookmark%2Fp%2F62bc6e628f83&operation=register&redirect=https%3A%2F%2Fmedium.com%2F%40aurelien.gasser%2Fa-dive-into-stack-overflow-jobs-search-62bc6e628f83&source=---header_actions--62bc6e628f83---------------------bookmark_footer---------------------)
-
-Listen
-
-Share
-
 About two years ago, a significant event happened at Stack Overflow: a new system, named Providence, was released. Providence would allow us to tell which technologies a visitor is interested in, and measure the “fitness” between a visitor and a job.
 
 More generally, the release of Providence marked a stepping stone in Stack Overflow’s continuous effort to be “smarter” and invest in data science. There’s a [great series of blog posts](https://kevinmontrose.com/2015/02/04/providence-matching-people-to-jobs/) about Providence if you want to know more about it. Go ahead and read it, I’ll wait.
