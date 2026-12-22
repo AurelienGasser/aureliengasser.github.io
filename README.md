@@ -3,10 +3,10 @@
 Personal site and blog, built with [Astro](https://astro.build) and deployed to GitHub Pages by `.github/workflows/deploy.yml`.
 
 ```sh
-npm install
-npm run dev      # http://localhost:4321, live reload
-npm run build    # type-check + build to dist/
-npm run preview  # serve dist/
+pnpm install
+pnpm run dev      # http://localhost:4321, live reload
+pnpm run build    # type-check + build to dist/
+pnpm run preview  # serve dist/
 ```
 
 - Posts live in `src/content/posts/YYYY-MM-DD-slug.md` (or `.mdx`). The file name determines the URL:
