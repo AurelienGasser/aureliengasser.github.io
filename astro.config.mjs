@@ -6,12 +6,41 @@ import rehypeFigureTitle from 'rehype-figure-title';
 
 // rehype-figure-title builds the <figcaption> from an image's `title`
 // attribute. Our posts carry their captions in `alt`, so copy it across.
+// It also reads `alt` after a `|` as the figure's class list, so strip that
+// part off before it becomes the caption text.
 function rehypeAltAsTitle() {
   return (tree) => {
     const walk = (node) => {
       if (node.tagName === 'img' && node.properties) {
         const { alt, title } = node.properties;
-        if (!title && alt) node.properties.title = alt;
+        if (!title && alt) {
+          const caption = alt.split('|')[0].trim();
+          if (caption) node.properties.title = caption;
+        }
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
+
+// Videos use the same markdown syntax as images: ![Caption|w-50](/clip.mp4).
+// rehype-figure-title has already wrapped them in a <figure> with a
+// <figcaption> by this point, so just swap the <img> for a <video>.
+const VIDEO_EXT = /\.(mp4|webm|ogv|mov|m4v)$/i;
+
+function rehypeVideoFigures() {
+  return (tree) => {
+    const walk = (node) => {
+      if (node.tagName === 'img' && VIDEO_EXT.test(node.properties?.src ?? '')) {
+        node.tagName = 'video';
+        node.properties = {
+          src: node.properties.src,
+          controls: true,
+          preload: 'metadata',
+          playsInline: true,
+        };
+        node.children = [];
       }
       node.children?.forEach(walk);
     };
@@ -46,6 +75,7 @@ export default defineConfig({
     rehypePlugins: [
       rehypeAltAsTitle,
       rehypeFigureTitle,
+      rehypeVideoFigures,
     ],
   },
 });

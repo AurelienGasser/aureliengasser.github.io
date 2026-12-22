@@ -10,7 +10,7 @@ const tags = getAllTags(posts);
 
 <BaseLayout title="Blog" description="Every post on aureliengasser.github.io, newest first.">
   <h1>Blog</h1>
-  <p class="muted">{posts.length} posts since 2013. Browse by <a href="/tags/">tag</a>.</p>
+  <p class="muted">{posts.length} posts since 2017. Browse by <a href="/tags/">tag</a>.</p>
   <ul class="tags top-tags">
     {tags.slice(0, 12).map(([t]) => <li><a class="tag" href={`/tags/${t}/`}>{t}</a></li>)}
   </ul>

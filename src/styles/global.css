@@ -41,9 +41,31 @@ h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); margin: 0 0 0.5rem; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.15rem; }
 .prose li { margin-bottom: 0.3rem; }
 .prose img { display: block; margin: 1.5rem auto; border-radius: var(--radius); border: 1px solid var(--border); }
-.prose figure { margin: 1.5rem 0; }
-.prose figure img { margin: 0 auto; }
-.prose figcaption {
+/* `.frame` is Expressive Code's own figure/figcaption for code blocks. */
+.prose figure:not(.frame) { margin: 1.5rem auto; }
+.prose figure:not(.frame) :is(img, video) { margin: 0 auto; }
+.prose video {
+  display: block; max-width: 100%; margin: 1.5rem auto;
+  border-radius: var(--radius); border: 1px solid var(--border);
+}
+
+/* Figure width utilities, set from markdown: ![Caption|w-50](/img.webp) */
+.prose figure.w-25, .prose figure.w-33, .prose figure.w-50,
+.prose figure.w-66, .prose figure.w-75 { width: 100%; }
+.prose :is(figure.w-25, figure.w-33, figure.w-50,
+  figure.w-66, figure.w-75) :is(img, video) { width: 100%; }
+.prose figure.w-25 { max-width: 25%; }
+.prose figure.w-33 { max-width: 33%; }
+.prose figure.w-50 { max-width: 50%; }
+.prose figure.w-66 { max-width: 66%; }
+.prose figure.w-75 { max-width: 75%; }
+
+@media (max-width: 40rem) {
+  .prose figure.w-25, .prose figure.w-33, .prose figure.w-50,
+  .prose figure.w-66, .prose figure.w-75 { max-width: 100%; }
+}
+
+.prose figure:not(.frame) figcaption {
   font-family: var(--font-sans);
   font-size: 0.875rem;
   line-height: 1.5;
