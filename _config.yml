@@ -3,13 +3,13 @@
 #
 
 # Name of your site (displayed in the header)
-name: Your Name
+name: Aurélien's blog
 
 # Short bio or description (displayed in the header)
-description: Web Developer from Somewhere
+description: Software Engineer from France, now in NYC
 
 # URL of your avatar or profile pic (you could use your GitHub profile pic)
-avatar: https://raw.githubusercontent.com/barryclark/jekyll-now/master/images/jekyll-logo.png
+avatar: https://avatars.githubusercontent.com/u/168382
 
 #
 # Flags below are optional
@@ -18,15 +18,15 @@ avatar: https://raw.githubusercontent.com/barryclark/jekyll-now/master/images/je
 # Includes an icon in the footer for each username you enter
 footer-links:
   dribbble:
-  email:
+  email: aurelien.gasser+no_robots_please@gmail.com
   facebook:
   flickr:
-  github: barryclark/jekyll-now
+  github: aureliengasser/aureliengasser.github.io
   instagram:
-  linkedin:
+  linkedin: https://www.linkedin.com/in/aur%C3%A9lien-gasser-128ab765/
   pinterest:
   rss: # just type anything here for a working RSS icon
-  twitter: jekyllrb
+  twitter:
   stackoverflow: # your stackoverflow profile, e.g. "users/50476/bart-kiers"
   youtube: # channel/<your_long_string> or user/<user-name>
   googleplus: # anything in your profile username that comes after plus.google.com/
