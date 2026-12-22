@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
+import { getPublishedPosts } from '@/lib/posts';
+
+const posts = await getPublishedPosts();
+const first = posts.at(-1)!.data.date.getUTCFullYear();
+const last = posts[0].data.date.getUTCFullYear();
+---
+
+<BaseLayout>
+  <div class="hello">
+    <h1><span aria-hidden="true">👋</span> Hi, I'm Aurélien!</h1>
+  </div>
+  <div class="prose">
+    <p>
+      I'm a software engineer. I love building stuff.
+    </p>
+  </div>
+  <div class="links"><SocialLinks pills /></div>
+</BaseLayout>
+
+<style>
+  .hello { margin: 1rem 0 2rem; }
+  .hello h1 { margin: 0; }
+  .links { margin-top: 2rem; }
+</style>
