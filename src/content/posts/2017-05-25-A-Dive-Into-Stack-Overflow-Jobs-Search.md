@@ -1,7 +1,7 @@
 ---
 layout: post
 title: A Dive into Stack Overflow Jobs Search
-summary: A Dive into Stack Overflow Jobs Search
+summary: How I built Stack Overflow's job-matching algorithm, moving from a tech-fit-only sort to a weighted formula (distance, age, tech fit, preferences and more) tuned first by regression, then a genetic algorithm, and finally R's optim, which was about 70x faster and gave slightly better weights.
 date: 2017-05-25
 ---
 
