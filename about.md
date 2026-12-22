@@ -4,12 +4,10 @@ title: About
 permalink: /about/
 ---
 
-Some information about you!
+I like to build stuff! 
 
-### More Information
-
-A place to include any other types of information that you'd like to include about yourself.
+Head of Engineering at Redbook Software. Previously at Chauffeur Privé, Stack Overflow, Owkin.
 
 ### Contact me
 
-[email@domain.com](mailto:email@domain.com)
+[aurelien.gasser+no_robots_please@gmail.com](mailto:aurelien.gasser+no_robots_please@gmail.com)
