@@ -4,7 +4,7 @@ title: About
 permalink: /about/
 ---
 
-Head of Engineering at Redbook Software. Previously: Chauffeur Privé, Stack Overflow, Owkin.
+Co-founder and Head of Engineering at Redbook Software. Previously: Chauffeur Privé, Stack Overflow, Owkin.
 
 ### Contact me
 
