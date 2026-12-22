@@ -4,9 +4,7 @@ title: About
 permalink: /about/
 ---
 
-I like to build stuff! 
-
-Head of Engineering at Redbook Software. Previously at Chauffeur Privé, Stack Overflow, Owkin.
+Head of Engineering at Redbook Software. Previously: Chauffeur Privé, Stack Overflow, Owkin.
 
 ### Contact me
 
