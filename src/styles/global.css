@@ -41,6 +41,16 @@ h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); margin: 0 0 0.5rem; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.15rem; }
 .prose li { margin-bottom: 0.3rem; }
 .prose img { display: block; margin: 1.5rem auto; border-radius: var(--radius); border: 1px solid var(--border); }
+.prose figure { margin: 1.5rem 0; }
+.prose figure img { margin: 0 auto; }
+.prose figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 0.6rem;
+}
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .prose :not(pre) > code {
   font-family: var(--font-mono); font-size: 0.85em; background: var(--surface);

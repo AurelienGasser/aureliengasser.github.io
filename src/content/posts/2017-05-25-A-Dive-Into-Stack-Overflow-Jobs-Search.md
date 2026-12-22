@@ -5,20 +5,22 @@ summary: How I built Stack Overflow's job-matching algorithm, moving from a tech
 date: 2017-05-25
 ---
 
+_Originally posted [on Medium](https://medium.com/@aurelien.gasser/a-dive-into-stack-overflow-jobs-search-62bc6e628f83)_
+
 About two years ago, a significant event happened at Stack Overflow: a new system, named Providence, was released. Providence would allow us to tell which technologies a visitor is interested in, and measure the “fitness” between a visitor and a job.
 
 More generally, the release of Providence marked a stepping stone in Stack Overflow’s continuous effort to be “smarter” and invest in data science. There’s a [great series of blog posts](https://kevinmontrose.com/2015/02/04/providence-matching-people-to-jobs/) about Providence if you want to know more about it. Go ahead and read it, I’ll wait.
 
 As a developer on the Jobs team, I started working on using this new power to help you find a new, better job. My adventures in doing so is what this blog post will (mostly) be about.
 
-![On your Stack Overflow profile, job match preferences give us hints about your interests](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*_0YK_J9L-qaAI8fX.)
+![On your Stack Overflow profile, job match preferences give us hints about your interests](/images/so-jobs/1.webp)
 
 How to immediately fail
 -----------------------
 
 Job matches. Interesting jobs. Recommended jobs. Whatever we call them, they are tricky to get right. Every person has a different set of requirements and different preferences. Some people want to relocate from the USA to Norway, and some people won’t consider a job that is more than 5 miles away from home. Some people don’t want to work at a startup; some people _exclusively_ want to work at a startup. You see what I’m getting at: there’s no one solution that fits it all. But that’s what we tried to do anyway.
 
-![Cover letters are as diverse as the humans behind them](https://miro.medium.com/v2/resize:fit:1000/format:webp/1*-iJSjw2yO-IsKwzldpoxTw.png)
+![Cover letters are as diverse as the humans behind them](/images/so-jobs/2.webp)
 
 Before we introduced personalized job search results (“_job_ _matches”_), the default sort on [Stack Overflow Jobs](https://stackoverflow.com/jobs?utm_source=so-owned&utm_medium=blog&utm_campaign=gen-blog&utm_content=blog-link) was “most recent.” It was _okay_, but not great. One of its problems was that it would show you jobs that had just been posted, regardless of your interests, and _even if they were_ _on the other side of the planet_. We could clearly do better.
 
@@ -26,7 +28,7 @@ With Providence, we now had a new tool in our toolbox. We could determine, for e
 
 Well, not exactly. Our first A/B test showed a dramatic drop in CTR (Click Through Rate). Nearly 50% fewer visitors were clicking on search results! This first failure opened the door to a question which is harder than it looks…
 
-![Evidence of massive failure](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*VqUr-t4SFccUlBlL.)
+![Evidence of massive failure](/images/so-jobs/3.webp)
 
 What the heck makes a job interesting?
 --------------------------------------
@@ -45,7 +47,7 @@ _score = (1 - distance) * (1 -age)
 
 This time, it worked! Actually, it worked great.
 
-![Much better. More people clicked on an apply button (+42% sessions)](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*A_C0zH1VbCZjcQc3.)
+![Much better. More people clicked on an apply button (+42% sessions)](/images/so-jobs/4.webp)
 
 We now knew two things:
 
@@ -54,13 +56,13 @@ We now knew two things:
 
 But _in what measure_? Is the distance as important as the age? Is the distance 3x more important? To answer this question we created a _lot_ of charts, like these:
 
-![The distribution of job applications (U.S. visitors). You might notice there’s a distance after which job applications become much more sparse: that’s the distance between NYC and LA.](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Tcy53GBZwv6IotkXgT5aEA.png)
+![The distribution of job applications (U.S. visitors). You might notice there’s a distance after which job applications become much more sparse: that’s the distance between NYC and LA.](/images/so-jobs/5.webp)
 
 The right-hand graph (in purple) tells us that the density of applications decreases with distance. It makes sense: visitors _prefer nearby jobs_. The age of the job doesn’t have as much of an impact, except for _very_ recent jobs (published within the last day) which receive a lot of applications.
 
-Using this density data, we performed [linear regression](https://en.wikipedia.org/wiki/Linear_regression) to predict, based on a (distance, age) pair, how likely it is for a user to apply.
+Using this density data, we performed [linear regression](https://en.wikipedia.org/wiki/Linear_regression) to popen redict, based on a (distance, age) pair, how likely it is for a user to apply.
 
-![Source code and output of linear regression in R](https://miro.medium.com/v2/resize:fit:1024/format:webp/1*li-_mgeRowfHi-ZnazUX8A.png)![Plot of formula obtained with linear regression](https://miro.medium.com/v2/resize:fit:712/format:webp/1*6xFVvc0sESDuu88JiaQZnQ.png)
+![Source code and output of linear regression in R](/images/so-jobs/6.webp)![Plot of formula obtained with linear regression](/images/so-jobs/7.webp)
 
 Since the number of applications decreases _exponentially_ with distance (not _linearly)_, we need to use a slightly fancier equation with an exponential:
 
@@ -69,9 +71,10 @@ _// The matching algorithm formula
 score = e^(A * distance + B * age + C * (1 — distance) * (1 — age))_
 ```
 
-Note that it’s still linear regression: we just predicted the _logarithm of the number of applications_ instead of, previously, the raw number of applications.)
+Note that it’s still linear regression: we just predicted the  _logarithm of the number of applications_ instead of, previously, the raw number of applications.)
 
-![The interestingness of a job declines sharply with distance.](https://miro.medium.com/v2/resize:fit:712/format:webp/1*6LFoBe5ckQZBNRRd3I3Eeg.png)
+![The interestingness of a job declines sharply with distance.](/images/so-jobs/8.webp)
+_The interestingness of a job declines sharply with distance._
 
 Providence, we haven’t given up on you
 --------------------------------------
@@ -84,7 +87,7 @@ At this point, re-introducing Providence was simply a matter of adding a new par
 
 Finally, why only three parameters? There are many other important factors when deciding which job is interesting for you.
 
-![New ingredients make the matching algorithm tastier](https://miro.medium.com/v2/resize:fit:800/format:webp/1*S2wRNNchuZN-hTa8XPqPfQ.png)
+![New ingredients make the matching algorithm tastier](/images/so-jobs/9.webp)
 
 Job match preferences
 ---------------------
@@ -93,7 +96,7 @@ We know there are even more dimensions that might make a job relevant to you, li
 
 As you’ll recall from above, each parameter in our “interestingness” formula has an associated _weight_. It determines how much this parameter impacts the match score (aka interestingness score). Initially, we didn’t have any data: job matches preferences were very new, and as such mostly empty. Because of the lack of data, we couldn’t calculate the weight of these new parameters (like we did previously with Poisson regression). So we made the weights up. We referred to them as “yay weights” because why not?
 
-![Job match preferences are used to surface interesting jobs](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*iNDH7WiviQI20F9p.)
+![Job match preferences are used to surface interesting jobs](/images/so-jobs/10.webp)
 
 However, users did fill up their match preferences over time. It supplied us with enough data to identify _correlations_ between user match preferences, job listings, and job applications. We were able to use this data to run Poisson regression and calculate new weights.
 
@@ -101,14 +104,14 @@ We had achieved our goal: we didn’t have to choose how each parameter should a
 
 But we still had an issue: the interestingness formula was biased by the _availability_ of jobs. For instance, let’s imagine that 95% of the job applications in our database are remote jobs (jobs which allow remote work). Our method would infer that remote jobs are much more interesting than non-remote jobs. But that’s not necessarily true! It could simply mean that our database contains many more remote jobs than non-remote jobs! Following the same logic, we were giving too much (or too little) importance to some parameters in the interestingness formula. We corrected this issue by normalizing the number of applications based on job availability.
 
-![The weight assigned to each parameter. (This is very secret, please do not leak)](https://miro.medium.com/v2/resize:fit:1186/format:webp/1*BDNVzEYJrIn-XfwaEEXVPg.png)
+![The weight assigned to each parameter. (This is very secret, please do not leak)](/images/so-jobs/11.webp)
 
 Simulation and genetic algorithms
 ---------------------------------
 
 The matching algorithm was improving, and we were seeing more engagement.
 
-![An uncompressed dataset for the learning process weighs around 800MB](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*GqHJ1sIJ-py8QybL.)
+![An uncompressed dataset for the learning process weighs around 800MB](/images/so-jobs/12.webp)
 
 Regularly, we would introduce some kind of change to the matching algorithm (add a new parameter, like “salary” or “industry” for instance), or we would fix a bug in the generation of the input dataset.
 
@@ -116,7 +119,7 @@ In those cases, we would re-run the learning process (Poisson regression, rememb
 
 So we took a new approach. For each past job application, _we simulated what the search results would have looked like for the visitor who applied._
 
-![In this run of the job matching simulator, we were able to position the job applied to on the first page of search results in 32.49% of cases. The run took a total of 0.5 seconds, versus 2 weeks for an A/B test.](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*eMaurhQS-4pxzKZU.)
+![In this run of the job matching simulator, we were able to position the job applied to on the first page of search results in 32.49% of cases. The run took a total of 0.5 seconds, versus 2 weeks for an A/B test.](/images/so-jobs/13.webp)
 
 Here’s how the job matching simulator works:
 
@@ -129,11 +132,11 @@ Averaging the ranks would then give us a _measure of the performance_ of the mat
 
 The average rank is only one of the measures we used to evaluate the performance of the matching algorithm. Instead, we currently use the “probability that a job at this rank will be clicked “ — based on actual measured clicks by rank (see chart below)
 
-![The higher a job is in the list of results, the more clicks it gets. Each graph represents a page (page 1, page 2, …) Notice how the last result on the first page gets more clicks than the first result of page 2.](https://miro.medium.com/v2/resize:fit:1008/format:webp/0*EPFBAyutf_C6dc3m.)
+![The higher a job is in the list of results, the more clicks it gets. Each graph represents a page (page 1, page 2, …) Notice how the last result on the first page gets more clicks than the first result of page 2.](/images/so-jobs/14.webp)
 
 We were now able to try a new set of weights, and get an almost instantaneous measure of its performance: why not take advantage of it? We developed a [genetic algorithm](https://en.wikipedia.org/wiki/Genetic_algorithm) which would try thousands of possible sets of weights, and keep only the best one. Until recently, that’s how we obtained the matching algorithm weights used in production.
 
-![Genetic algorithm running on 56-core machine](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*30lkJ9vZnJqcBecf.)![The matching algorithm: combining parameters to calculate the score for a job](https://miro.medium.com/v2/resize:fit:1204/format:webp/1*tH7TnL9-4nWA0DLVtO8NKQ.png)
+![Genetic algorithm running on 56-core machine](/images/so-jobs/15.webp)![The matching algorithm: combining parameters to calculate the score for a job](/images/so-jobs/16.webp)
 
 Matches, matches everywhere
 ---------------------------
@@ -142,11 +145,11 @@ Job matching was maturing, and we were ready to take full advantage of it. More 
 
 Until that point, the matching algorithm had exclusively been used on the homepage of Stack Overflow Jobs. In other words, as soon as you entered a keyword like “C++” or a filter like “junior jobs” the matching algorithm was not used anymore. Instead, jobs were sorted using our underlying search engine, Elasticsearch. We decided to make the “matches” sort the default sort option for all searches: A/B testing confirmed this change increased the number of job views and applications. Yay.
 
-![The matching algorithm powers all job searches](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*ZbvZrqEU2o80wpNo.)
+![The matching algorithm powers all job searches](/images/so-jobs/17.webp)
 
 Job alerts, which allow you to receive new job listings directly in your email inbox, were updated to take advantage of the matching algorithm. This meant that the most interesting jobs would now be displayed first in the email. Wanna try it out? [Enter your search criteria](https://stackoverflow.com/jobs?utm_source=so-owned&utm_medium=blog&utm_campaign=gen-blog&utm_content=blog-link) and click “Create alert.”
 
-![The job alert email shows the most interesting jobs first](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*ifHyhKBwzPO2LI0v.)
+![The job alert email shows the most interesting jobs first](/images/so-jobs/18.webp)
 
 Around the same time, we introduced [many other improvements to job search](https://meta.stackoverflow.com/questions/336846/upcoming-improvements-to-job-search), including a ton of new search filters and a revamped, more efficient UI.
 
@@ -157,7 +160,7 @@ Using a genetic algorithm to find optimal job matching weights worked great, but
 
 Finding the optimal combination of weights for the matching algorithm is an [optimization problem](https://en.wikipedia.org/wiki/Optimization_problem): our goal is to _minimize the median rank_ of the jobs applied to. The lower the median rank, the better we are at predicting the jobs the visitors are going to apply to. There are many techniques to tackle optimization problems. What worked best is the [optim](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html) function offered by the R language. It uses a technique called [gradient descent](https://en.wikipedia.org/wiki/Gradient_descent), which performs much better than genetic algorithms in our case. The weights it finds are slightly better, and more importantly, it is _about 70x faster_. Concretely, finding the best combination of weights now takes about 10 minutes, versus about 12 hours with a genetic algorithm!
 
-![The relative contribution of parameters in the interestingness score. “Current” and “New” refer to versions of the matching algorithm.](https://miro.medium.com/v2/resize:fit:1110/format:webp/0*Ljq1IAWhLeLyRWm2.)
+![The relative contribution of parameters in the interestingness score. “Current” and “New” refer to versions of the matching algorithm.](/images/so-jobs/19.webp)
 
 Writing our own genetic algorithm in C# was a bad idea. It took us weeks to implement, test, and optimize. Not to mention all the time spent waiting for results. There was a better solution available all along (the optim function in R). Because we didn’t do proper research, we overlooked it and lost time. _Sigh._
 
@@ -170,14 +173,14 @@ We can do so by multiplying a matrix of user-job parameters (dimensions M x N) b
 
 Once we have computed a new set of weights (or “version”), we measure how well it performs compared to the previous version. We do so by running two simulations on a testing dataset: once using the old weights, once using the new weights. In addition, we use a technique called [bootstrapping](https://en.wikipedia.org/wiki/Bootstrapping_(statistics)) where we make the old and new versions compete in a tournament involving subsets of the testing dataset. We record which version “wins” more often.
 
-![Comparing the performance of the current matching weights vs. the proposed new weights. The “100%” number is obtained programmatically with bootstrapping. Here, the new version won all its 10,000 matches against the old version.](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*wgMwsQbgVx_EqRRa.)
+![Comparing the performance of the current matching weights vs. the proposed new weights. The “100%” number is obtained programmatically with bootstrapping. Here, the new version won all its 10,000 matches against the old version.](/images/so-jobs/20.webp)
 
 Performance
 -----------
 
 At Stack Overflow, [performance is a feature](https://blog.codinghorror.com/performance-is-a-feature/). We always grind our gears to make things fast and job search is, of course, no exception.
 
-![We use MiniProfiler to keep track of request timings](https://miro.medium.com/v2/resize:fit:1204/format:webp/0*q2gL8k3_z4qU7OiQ.)
+![We use MiniProfiler to keep track of request timings](/images/so-jobs/21.webp)
 
 About two years ago, we moved away from SQL Server for job search. Instead, we started using [Elasticsearch](https://github.com/elastic/elasticsearch), a search engine based on Apache Lucene. It provides great features such as [stemming](http://nlp.stanford.edu/IR-book/html/htmledition/stemming-and-lemmatization-1.html) and [suggestions](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-suggesters.html). In a typical job search, the following steps are executed:
 
@@ -188,7 +191,7 @@ About two years ago, we moved away from SQL Server for job search. Instead, we s
 
 Retrieving job ids from Elasticsearch is the most expensive step. That’s because, since we want to sort the jobs using the matching algorithm, we need Elasticsearch to return _all the results for a given search_ (not just the Nth page of results). Put in another way: the most interesting job could be any of the jobs returned by Elasticsearch, so in doubt we need to return them all. We have plans to make this faster by _running the matching algorithm as an Elasticsearch plugin_, allowing us to perform step 2, 3 and 4 in a single step (and return only the desired page of results).
 
-![An ancient round of performance optimization.](https://miro.medium.com/v2/resize:fit:1400/format:webp/0*TMgWvkvzM--9t2F4.)
+![An ancient round of performance optimization.](/images/so-jobs/22.webp)
 
 A few weeks ago, we shipped another optimization: we now perform all non-keyword searches _directly in the web server’s memory_ (L1 cache), removing the need for Elasticsearch altogether (for those types of searches).
 
