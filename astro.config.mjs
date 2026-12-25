@@ -35,7 +35,7 @@ function rehypeVideoFigures() {
       if (node.tagName === 'img' && VIDEO_EXT.test(node.properties?.src ?? '')) {
         node.tagName = 'video';
         node.properties = {
-          src: node.properties.src,
+          src: node.properties.src + '#t=0.1',
           controls: true,
           preload: 'metadata',
           playsInline: true,
